@@ -1,0 +1,42 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "ce-day-agent",
+	"main": "src/server.ts",
+	// Newest date the workerd bundled with the pinned wrangler supports. Bump it
+	// together with wrangler and the Vite plugin, never on its own.
+	"compatibility_date": "2026-11-19",
+	"compatibility_flags": ["nodejs_compat"],
+	"upload_source_maps": true,
+	"observability": {
+		"enabled": true,
+		"logs": { "enabled": true, "head_sampling_rate": 1 },
+		"traces": { "enabled": true, "head_sampling_rate": 1 },
+	},
+	// Workers AI always runs remotely, including during `npm run dev`, and is billed.
+	"ai": { "binding": "AI", "remote": true },
+	"vars": {
+		// "default" is created automatically on the first model call, so there is nothing to set
+		// up. To use a gateway you created, put AI_GATEWAY_ID=<its id> in .dev.vars (local) or
+		// change it here (deployed). Empty fails loudly, so traffic never bypasses the gateway.
+		"AI_GATEWAY_ID": "default",
+		// Optional: a key into the allowlist in src/agent/extensions/config.ts, never a URL.
+		"MCP_SERVER": "",
+	},
+	"assets": {
+		"not_found_handling": "single-page-application",
+		// Without this, the SPA fallback would answer API and webhook paths with index.html.
+		"run_worker_first": ["/agents/*", "/api/*", "/messengers/*"],
+	},
+	"durable_objects": {
+		"bindings": [{ "name": "Assistant", "class_name": "Assistant" }],
+	},
+	// Append-only. Never rename Assistant or rewrite an existing tag once deployed.
+	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["Assistant"] }],
+	// Dynamic Workers (CP5): load AI-written code into a fresh isolate at runtime.
+	// Requires the Workers Paid plan.
+	"worker_loaders": [{ "binding": "LOADER" }],
+	// One data point per model-routing decision (CP4). Writes never block a request.
+	"analytics_engine_datasets": [{ "binding": "ROUTING", "dataset": "ce_day_routing" }],
+	// Secrets (bonus channels) never go here: put them in .dev.vars locally and use
+	// `npx wrangler secret put <NAME>` for the deployed Worker. See .dev.vars.example.
+}

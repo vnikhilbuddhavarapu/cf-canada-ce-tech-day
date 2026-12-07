@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>CE Day link shortener</title>
+		<link rel="stylesheet" href="/styles.css" />
+	</head>
+	<body>
+		<main>
+			<header>
+				<h1>CE Day link shortener</h1>
+				<p class="muted">Store: <strong id="store">...</strong></p>
+			</header>
+
+			<p id="banner" class="banner" hidden>
+				CP0: these links live in the code, so you can't create new ones yet. Try
+				<a href="/cf">/cf</a>, <a href="/docs">/docs</a> or <a href="/workers">/workers</a>, then ask
+				your AI assistant to start CP1.
+			</p>
+
+			<form id="create">
+				<label>
+					Destination URL
+					<input name="url" type="url" required placeholder="https://developers.cloudflare.com/" />
+				</label>
+				<label>
+					Custom slug <span class="muted">(optional, CP3)</span>
+					<input name="slug" placeholder="ceday" pattern="[a-z0-9][a-z0-9-]{1,31}" />
+				</label>
+				<label>
+					Expires in days <span class="muted">(optional, bonus)</span>
+					<input name="expiresInDays" type="number" min="1" max="365" />
+				</label>
+				<button type="submit">Shorten</button>
+				<p id="message" role="status"></p>
+			</form>
+
+			<section>
+				<h2>Links <span class="muted">(click counts refresh every 2 seconds)</span></h2>
+				<table>
+					<thead>
+						<tr>
+							<th>Short link</th>
+							<th>Destination</th>
+							<th class="number">Clicks</th>
+							<th>Expires</th>
+						</tr>
+					</thead>
+					<tbody id="links"></tbody>
+				</table>
+			</section>
+		</main>
+		<script type="module" src="/app.js"></script>
+	</body>
+</html>

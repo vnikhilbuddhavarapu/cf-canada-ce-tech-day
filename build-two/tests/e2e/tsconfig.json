@@ -1,0 +1,14 @@
+{
+	"extends": "../../tsconfig.json",
+	"compilerOptions": {
+		"types": ["node"],
+		"allowImportingTsExtensions": true
+	},
+	"include": [
+		".",
+		"../checkpoints/*.e2e.test.ts",
+		"../../src/shared",
+		"../../vitest.e2e.config.ts"
+	],
+	"exclude": []
+}

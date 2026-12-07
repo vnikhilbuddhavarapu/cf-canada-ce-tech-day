@@ -1,0 +1,12 @@
+{
+	"type": "event_callback",
+	"team_id": "T0000000",
+	"event": {
+		"type": "message",
+		"channel_type": "im",
+		"user": "U012ABCDEF",
+		"channel": "D012ABCDEF",
+		"text": "What's on my notes list?",
+		"ts": "1764950400.000100"
+	}
+}

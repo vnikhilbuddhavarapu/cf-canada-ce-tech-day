@@ -1,0 +1,38 @@
+{
+	"name": "ce-day-url-shortener",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"engines": {
+		"node": ">=24"
+	},
+	"scripts": {
+		"dev": "node scripts/dev.ts",
+		"deploy": "node scripts/deploy.ts",
+		"types": "wrangler types",
+		"check": "biome check .",
+		"check:fix": "biome check --write .",
+		"typecheck": "wrangler types && tsc --noEmit && tsc --noEmit -p tests/e2e && tsc --noEmit -p scripts",
+		"test": "vitest run tests/unit tests/integration",
+		"test:cp0": "vitest run tests/checkpoints/cp0",
+		"test:cp1": "vitest run tests/checkpoints/cp1",
+		"test:cp2": "vitest run tests/checkpoints/cp2",
+		"test:cp3": "vitest run tests/checkpoints/cp3",
+		"test:cp4": "vitest run --config vitest.e2e.config.ts tests/checkpoints/cp4",
+		"test:bonus": "vitest run tests/checkpoints/bonus",
+		"test:checkpoints": "vitest run tests/checkpoints",
+		"test:e2e": "vitest run --config vitest.e2e.config.ts tests/e2e"
+	},
+	"dependencies": {
+		"hono": "4.13.20",
+		"zod": "4.6.7"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.8",
+		"@cloudflare/vitest-plugin": "1.9.0",
+		"@types/node": "24.19.2",
+		"typescript": "7.0.2",
+		"vitest": "4.1.12",
+		"wrangler": "4.166.0"
+	}
+}

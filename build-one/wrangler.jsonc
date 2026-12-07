@@ -1,0 +1,29 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "ce-day-url-shortener",
+	"main": "src/index.ts",
+	// Newest date the workerd bundled with the pinned wrangler supports. Bump it
+	// together with wrangler, never on its own, or local and deployed runtimes diverge.
+	"compatibility_date": "2026-11-19",
+	"compatibility_flags": ["nodejs_compat"],
+	"upload_source_maps": true,
+	"observability": {
+		"enabled": true,
+		"logs": { "enabled": true, "head_sampling_rate": 1 },
+		"traces": { "enabled": true, "head_sampling_rate": 1 },
+	},
+	// The UI. Requests that match a file are served without running the Worker at all;
+	// everything else (/api/*, /<slug>) reaches the Worker.
+	"assets": { "directory": "./public" },
+	// Click events for dashboards. Writes never block a request; see src/telemetry/metrics.ts.
+	"analytics_engine_datasets": [{ "binding": "CLICKS", "dataset": "ce_day_clicks" }],
+	"vars": {
+		// Which adapter in src/store/ serves links: "static", "kv", "d1" or "do".
+		// EXERCISE CP1: Set STORE to the storage option you chose.
+		"STORE": "static",
+	},
+	// Bindings are capabilities: the Worker can reach only what is listed here.
+	// No ids needed: `wrangler deploy` creates the KV namespace and D1 database on first deploy.
+	// EXERCISE CP1: Add the binding for the storage option you chose.
+	// EXERCISE BONUS: Run the D1 expiry cleanup every hour.
+}

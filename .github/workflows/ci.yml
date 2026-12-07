@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [build-one, build-two]
+        # 24 is the LTS; 25 is what `brew install node` gives attendees today.
+        node: [24, 25]
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}
+    steps:
+      # Pinned to commit SHAs: a moved tag can't change what runs here.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: ${{ matrix.project }}/package-lock.json
+      - run: npm ci
+      - run: npm run check
+      - run: npm run typecheck
+      # Deterministic only: no model calls, no Cloudflare credentials.
+      - run: npm test

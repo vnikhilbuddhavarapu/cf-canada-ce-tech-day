@@ -1,0 +1,21 @@
+# Copy to .dev.vars for local development. .dev.vars is git-ignored: never commit it.
+# For the deployed Worker, use `npx wrangler secret put <NAME>` instead.
+
+# Optional. wrangler.jsonc already uses the "default" gateway, which AI Gateway creates on the
+# first model call. To use a gateway you created (dashboard: AI > AI Gateway), set its id here.
+# No gateway token is needed: calls through the Worker's AI binding are pre-authenticated.
+# AI_GATEWAY_ID=my-gateway
+
+# Bonus: webhook channel. Any long random string; npm run send:webhook signs with it.
+WEBHOOK_SECRET=
+
+# Bonus: Slack DM channel (your own Slack app: Basic Information > Signing Secret,
+# OAuth & Permissions > Bot User OAuth Token).
+SLACK_SIGNING_SECRET=
+SLACK_BOT_TOKEN=
+
+# Bonus: Telegram channel (token from BotFather; the secret token is any random string you
+# also pass to Telegram's setWebhook).
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_WEBHOOK_SECRET_TOKEN=
+TELEGRAM_BOT_USERNAME=

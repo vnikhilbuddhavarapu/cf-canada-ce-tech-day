@@ -1,0 +1,11 @@
+{
+	"name": "cf-canada-ce-tech-day",
+	"private": true,
+	"type": "module",
+	"engines": {
+		"node": ">=24"
+	},
+	"scripts": {
+		"check:public": "node scripts/check-public.ts"
+	}
+}
