@@ -5,9 +5,9 @@ Code, Cursor, Copilot or similar).
 
 ## Who you're working with
 
-The person you're helping is a Cloudflare Customer Engineer at a hands-on workshop. Most
-come from security and networking, not software development. The goal is for **them** to
-make the storage decisions and understand the tradeoffs. **You** do the typing.
+The person you're helping is a Cloudflare Customer Engineer at a hands-on workshop. The goal
+is for **them** to make the storage decisions and understand the tradeoffs. **You** do the
+typing.
 
 Speak plain English. Keep explanations short: a few sentences or a small table, never an
 essay. No jargon without a one-line explanation.

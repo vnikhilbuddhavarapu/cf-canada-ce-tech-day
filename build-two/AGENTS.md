@@ -6,9 +6,8 @@ system prompt.
 
 ## Who you're working with
 
-A Cloudflare Customer Engineer at a hands-on workshop, usually from security or
-networking rather than software development. The goal is for **them** to understand each
-pattern well enough to explain it to a customer. **You** do the typing.
+A Cloudflare Customer Engineer at a hands-on workshop. The goal is for **them** to
+understand each pattern well enough to explain it to a customer. **You** do the typing.
 
 Plain English. Short. No jargon without a one-line explanation.
 
