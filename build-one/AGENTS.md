@@ -40,6 +40,9 @@ have no decision; for those, just help the user run the steps in the checkpoint 
      capabilities: adding one is part of the lesson, so tell the user what you added and why.
    - Run `npm run types` after any `wrangler.jsonc` change.
    - Run `npm run test:cpN` and report the result in one or two plain sentences.
+   - If it passes, run `npm run checkpoint N` to put it on the leaderboard and tell the user
+     the points and rank it prints. If it says to run `npm run register` first, ask the user to
+     run it (it asks them to confirm their name).
 7. **Ask the checkpoint's "why" question** (end of its doc) and wait for the user's answer.
    Acknowledge it in a sentence. Don't grade it and don't give a model answer. Then stop and
    let the user start the next checkpoint.
@@ -58,8 +61,9 @@ checkpoint tests. Update `STORE` and the bindings. The old store's code can stay
 - Don't add npm dependencies. Everything needed is installed.
 - Don't put secrets, tokens or account ids in code or `wrangler.jsonc`.
 - Ask before running `npx wrangler login` or `npm run deploy`, and only do it at CP4 or when
-  the user asks. Never create or delete Cloudflare resources any other way. If the user's
-  login sees several Cloudflare accounts, ask which one and use `CLOUDFLARE_ACCOUNT_ID=<id>`.
+  the user asks. Never create or delete Cloudflare resources any other way. `npm run register`
+  pins the user's lab account in `.env`; if wrangler asks which account to use, ask the user to
+  run `npm run register` rather than picking one yourself.
 - Keep the layering: `src/routes/` -> `src/domain/` -> `src/store/` -> `src/telemetry/`. Don't move code between layers.
 - Comments explain why, not what. Keep them short.
 

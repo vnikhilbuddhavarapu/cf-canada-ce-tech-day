@@ -45,9 +45,8 @@ CNCF: OpenTelemetry with Jaeger or Tempo.
 <details><summary>Hint 1</summary>
 
 If `npm run deploy` says you're not logged in, or picks the wrong account, run
-`npx wrangler login` again and choose the account you were given for today. If your login
-sees several accounts, run `export CLOUDFLARE_ACCOUNT_ID=<id>` first (`npx wrangler whoami`
-lists them).
+`npx wrangler login` again with your lab account, then `npm run register`: it pins your lab
+account for every wrangler command in this repo.
 </details>
 
 <details><summary>Hint 2</summary>

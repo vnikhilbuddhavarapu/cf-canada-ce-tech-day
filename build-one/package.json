@@ -7,6 +7,8 @@
 		"node": ">=24"
 	},
 	"scripts": {
+		"register": "node scripts/register.ts",
+		"checkpoint": "node scripts/checkpoint.ts",
 		"dev": "node scripts/dev.ts",
 		"deploy": "node scripts/deploy.ts",
 		"types": "wrangler types",

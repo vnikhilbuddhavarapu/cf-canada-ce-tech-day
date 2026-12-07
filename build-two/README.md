@@ -15,10 +15,16 @@ calls go through the account's `default` AI Gateway, created automatically. Full
 ```sh
 cd build-two
 npm ci
-npx wrangler login
+npx wrangler login     # skip if you already did it for Build 1
+npm run register       # skip if you already did it for Build 1
 npm run setup:check
 npm run dev
 ```
+
+`npm run register` pins your lab account for both builds and signs you up for the
+leaderboard. After each checkpoint's test passes, run `npm run checkpoint <number>` to score it
+(`npm run checkpoint 3`; bonus channels: `npm run checkpoint webhook`, `schedule`, `telegram`,
+`email`, `slack`). Running it twice never double-counts.
 
 Open the URL `npm run dev` prints (usually http://localhost:5173), chat, and open the
 inspector on the right. Then open this
@@ -76,6 +82,6 @@ holds the chat history, settings, memory, notes, approvals and outbox. See
 | The agent answers but never uses a tool        | Try another model in the picker; smaller models call tools less reliably       |
 | CP4 fails with a model or entitlement error    | Clef or Clairic isn't available to your account yet. Run `npm run setup:check` |
 | CP5 fails with a Worker Loader error           | Dynamic Workers need the Workers Paid plan on the account you're using         |
-| Wrong Cloudflare account, or asked to pick one | `export CLOUDFLARE_ACCOUNT_ID=<id>` (see `npx wrangler whoami`), then restart  |
+| Wrong Cloudflare account, or asked to pick one | Run `npm run register` (it pins your lab account), then restart `npm run dev`  |
 | The agent asks "shall I send?" in chat         | Say yes; the real approval is the card in the **Approvals** tab                |
 | Local model calls fail with an Access error    | See "Why local dev needs your account" in [`docs/setup.md`](docs/setup.md)     |

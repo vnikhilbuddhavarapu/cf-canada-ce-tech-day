@@ -55,11 +55,8 @@ npm run dev
 
 Open the URL `npm run dev` prints (usually http://localhost:5173; the port changes if it is busy).
 
-If your login can see more than one account, set the account first:
-
-```sh
-export CLOUDFLARE_ACCOUNT_ID=<your account id>
-```
+If your login can see more than one account, `npm run register` (in the README's quick start)
+pins your lab account in `.env`, which wrangler and `npm run dev` read automatically.
 
 ### Why local dev needs your account
 
@@ -106,7 +103,7 @@ gone. Delete the gateway in the dashboard if you created one for the workshop.
 | Symptom                                                   | Cause and fix                                                                    |
 | --------------------------------------------------------- | -------------------------------------------------------------------------------- |
 | `AI_GATEWAY_ID is empty`                                  | Set it to `"default"` in `wrangler.jsonc`, or your own id in `.dev.vars`         |
-| `wrangler whoami` seems to hang                           | Your login sees many accounts; set `CLOUDFLARE_ACCOUNT_ID`                       |
+| `wrangler whoami` seems to hang                           | Your login sees many accounts; run `npm run register`                            |
 | Reply never arrives, server log shows `CloudflareAIError` | Model not available to your account, or gateway misconfigured; try another model |
 | Page loads but `/agents/...` returns HTML                 | `assets.run_worker_first` must include `/agents/*` in `wrangler.jsonc`           |
 | `@callable` methods missing at runtime                    | The `agents/vite` plugin must be in `vite.config.ts` and `vitest.config.ts`      |

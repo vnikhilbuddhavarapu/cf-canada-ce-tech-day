@@ -6,5 +6,7 @@ coverage/
 .dev.vars.*
 !.dev.vars.example
 .ceday.json
+.env
+.env.*
 worker-configuration.d.ts
 .DS_Store

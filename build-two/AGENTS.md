@@ -20,7 +20,10 @@ For each checkpoint the user starts ("Let's start CP3"):
 2. **Show where it lives**: name the files and the `EXERCISE CPn` comments you'll fill in.
 3. **Implement only the `EXERCISE CPn` markers for this checkpoint.** Nothing else.
 4. **Run `npm run test:cpN`** and report the result in one or two plain sentences. If it
-   fails, explain why in plain words and fix only this checkpoint's code.
+   fails, explain why in plain words and fix only this checkpoint's code. If it passes, run
+   `npm run checkpoint N` (bonus: `npm run checkpoint <channel>`) to put it on the leaderboard
+   and tell the user the points and rank it prints. If it says to run `npm run register`
+   first, ask the user to run it (it asks them to confirm their name).
 5. **Ask the checkpoint's "why" question** (end of its doc) and wait for the answer.
    Acknowledge it in a sentence; don't grade it or give a model answer. Then stop.
 
@@ -40,8 +43,9 @@ then that channel's `EXERCISE BONUS-<CHANNEL>` markers. Test with `npm run test:
 - Sandbox code (CP5) must keep `globalOutbound: null` and an `env` with only the granted
   capability. Never widen the grants to make something work.
 - Validate every untrusted input with Zod: tool input, RPC arguments, inbound bodies, model output.
-- Ask before `npx wrangler login`, `npm run deploy` or `npx wrangler secret put`. If the user's
-  login sees several Cloudflare accounts, ask which one and use `CLOUDFLARE_ACCOUNT_ID=<id>`.
+- Ask before `npx wrangler login`, `npm run deploy` or `npx wrangler secret put`. `npm run register`
+  pins the user's lab account in `.env`; if wrangler asks which account to use, ask the user to
+  run `npm run register` rather than picking one yourself.
 - When `triage` says a reply needs approval, call `sendMessage` straight away: the approval
   card is the confirmation, so don't ask "shall I send?" in chat first.
 - Comments explain why, not what. Keep them short.

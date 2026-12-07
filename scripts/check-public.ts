@@ -16,6 +16,7 @@ const MANIFEST = ".starter-manifest.json";
 const FORBIDDEN_FILES = [
 	/(^|\/)\.dev\.vars(?!\.example$)/,
 	/(^|\/)\.ceday\.json$/,
+	/(^|\/)\.env(\..*)?$/,
 	/(^|\/)\.wrangler\//,
 	/(^|\/)node_modules\//,
 	/(^|\/)worker-configuration\.d\.ts$/,

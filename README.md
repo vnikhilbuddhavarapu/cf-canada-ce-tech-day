@@ -18,8 +18,8 @@ by your AI assistant).
 - **git**: `git --version`.
 - **A Cloudflare account** you can deploy to. Build 2 also needs the Workers Paid plan (for
   Dynamic Workers). Model calls use the account's `default` AI Gateway, created automatically.
-- **Logged in to that account**: `npx wrangler login`. If your login sees several accounts, set
-  `export CLOUDFLARE_ACCOUNT_ID=<account id>` in your terminal first (`npx wrangler whoami` lists them).
+- **Your lab account**: on the day you get a Cloudflare account named "<Your Name> - CE Tech Day".
+  `npm run register` (below) finds it, even if your login sees many other accounts.
 - **An AI coding assistant** that reads `AGENTS.md`: Devin, OpenCode, Claude Code, Cursor or similar.
 
 ## Get started
@@ -28,10 +28,13 @@ by your AI assistant).
 git clone https://github.com/vnikhilbuddhavarapu/cf-canada-ce-tech-day.git
 cd cf-canada-ce-tech-day/build-one
 npm ci
+npx wrangler login     # authorize your lab account
+npm run register       # once for the whole day: confirms your name, pins your lab account
 npm run dev
 ```
 
-Then open `build-one/` in your AI assistant and say "Let's start CP1."
+Then open `build-one/` in your AI assistant and say "Let's start CP1." After each checkpoint's
+test passes, `npm run checkpoint <number>` puts it on the leaderboard.
 
 ## Rules of the road
 
